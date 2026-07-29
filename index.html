@@ -147,6 +147,32 @@
             letter-spacing: 2px;
         }
 
+        /* Top Action Button: Enter Saved Entries */
+        .btn-enter-saved {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(0, 168, 150, 0.2), rgba(58, 12, 163, 0.4));
+            color: var(--neon-green);
+            border: 2px solid var(--teal);
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-enter-saved:hover {
+            background: var(--teal);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(0, 168, 150, 0.6);
+            transform: translateY(-2px);
+        }
+
         .form-group {
             margin-bottom: 20px;
         }
@@ -331,19 +357,21 @@
 
         .btn-container {
             display: flex;
+            flex-wrap: wrap;
             gap: 15px;
             margin-top: 30px;
         }
 
         button {
             flex: 1;
+            min-width: 150px;
             padding: 15px;
             font-size: 1rem;
             font-weight: bold;
             border: none;
             border-radius: 10px;
             cursor: pointer;
-            transition: transform 0.2s, opacity 0.2s;
+            transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s;
         }
 
         button:active {
@@ -358,6 +386,18 @@
         .btn-generate:hover {
             opacity: 0.9;
             box-shadow: 0 0 12px var(--orange);
+        }
+
+        /* Fuchsia Pink Save Button */
+        .btn-save {
+            background-color: var(--fuchsia);
+            color: white;
+            box-shadow: 0 0 8px rgba(247, 37, 133, 0.4);
+        }
+
+        .btn-save:hover {
+            opacity: 0.95;
+            box-shadow: 0 0 15px var(--fuchsia);
         }
 
         .btn-clear {
@@ -454,6 +494,19 @@
             background: #0f071e;
         }
 
+        /* Modal Notice Box */
+        .modal-instruction-box {
+            background: rgba(112, 224, 0, 0.08);
+            border: 2px dashed var(--neon-green);
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            color: var(--neon-green);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
         .prompt-text {
             white-space: pre-wrap;
             font-family: 'Courier New', Courier, monospace;
@@ -473,6 +526,20 @@
         .btn-copy {
             background: var(--teal);
             color: white;
+        }
+
+        .btn-copy:hover {
+            box-shadow: 0 0 10px var(--teal);
+        }
+
+        .btn-exit {
+            background: transparent;
+            color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+        }
+
+        .btn-exit:hover {
+            background: rgba(255, 107, 107, 0.1);
         }
 
         /* Fixed Footer Animated Marquee Container */
@@ -542,6 +609,11 @@
             <div class="visitor-count-display" id="visitorCounter">000000</div>
         </div>
     </div>
+
+    <!-- Enter Saved Entries Button -->
+    <button type="button" class="btn-enter-saved" onclick="loadSavedEntries()">
+        📂 Enter Saved Entries (Auto-Fill)
+    </button>
 
     <form id="promptForm" onsubmit="event.preventDefault();">
         
@@ -815,9 +887,10 @@
             </select>
         </div>
 
-        <!-- Action Buttons -->
+        <!-- Action Buttons with Save Button -->
         <div class="btn-container">
             <button type="button" class="btn-generate" onclick="generatePrompt()">Generate AI ILAW LP Prompts</button>
+            <button type="button" class="btn-save" onclick="saveCurrentEntries()">💾 Save Entries</button>
             <button type="button" class="btn-clear" onclick="clearForm()">Clear</button>
         </div>
 
@@ -838,82 +911,68 @@
             <button class="close-modal" onclick="closeModal()">&times;</button>
         </div>
         <div class="modal-body">
+            <!-- Instructions Card inside Modal -->
+            <div class="modal-instruction-box">
+                📌 Fill in with tags &lt;&gt; on this document. Strictly lock existing document formatting. If content is long, stretch height for the entire row. Rename file as "my-ilaw01.xlsx".
+            </div>
             <pre class="prompt-text" id="promptOutput"></pre>
         </div>
         <div class="modal-footer">
-            <button class="btn-copy" onclick="copyPrompt()">Copy Code Prompt</button>
-            <button class="btn-clear" style="flex:unset; width: 100px;" onclick="closeModal()">Close</button>
+            <button class="btn-copy" onclick="copyPrompt()">Copy Prompt</button>
+            <button class="btn-exit" onclick="closeModal()">Exit</button>
         </div>
     </div>
 </div>
 
-<!-- Animated Running Text Marquee Footer -->
-<footer class="marquee-footer">
+<!-- Marquee Footer -->
+<div class="marquee-footer">
     <div class="marquee-content">
-        <span>KENSANITY AI ILAW LP PROMPT GENERATOR</span> is vibe-coded by <em>Paolo M. Alejandre, Teacher III</em> of 124221 San Pablo Elementary School, Ormoc City District 4, Schools Division of Ormoc City, Region VIII, Eastern Visayas. This web app is totally free, no charge, no subscriptions. The author is accepting donations, any amount will do on Gcash: <span>09705837941</span>, include your name/nick-name to be shouted out on the next content! Follow Kensanity Reels, atbp. on Facebook 🙏&nbsp;✅!
+        ✨ <span>KENSANITY AI ILAW LP PROMPT GENERATOR</span> — Crafting Quality Lesson Plans Made Effortless! <em>Follow Kensanity Reels, atbp. on Facebook!</em> 🌟
     </div>
-</footer>
+</div>
 
 <script>
-    let dynamicTimeSchedules = [];
+    let timeSchedules = [];
 
-    // Real Client-Side Visitor Tracker Logic
-    function initializeVisitorCounter() {
-        let currentCount = localStorage.getItem('kensanity_visits');
-        
-        if (!currentCount) {
-            // Generates a starting base count for production realism
-            currentCount = Math.floor(Math.random() * (2450 - 1800 + 1)) + 1800;
-        } else {
-            currentCount = parseInt(currentCount, 10);
-        }
-        
-        // Advance current visitor view session increment
-        currentCount += 1;
-        localStorage.setItem('kensanity_visits', currentCount);
-        
-        // Pad numbers to 6 digits (e.g., 001854)
-        document.getElementById('visitorCounter').innerText = String(currentCount).padStart(6, '0');
-    }
-
-    // Call execution on window loads
-    window.addEventListener('DOMContentLoaded', initializeVisitorCounter);
-
-    function handleAreaChange() {
-        const area = document.getElementById('learningArea').value;
-        const container = document.getElementById('elementContainer');
-        const select = document.getElementById('elementSelect');
-        
-        select.innerHTML = '<option value="" disabled selected>Select Element here!</option>';
-        
-        if (area.includes('MAPEH')) {
-            container.style.display = 'block';
-            const options = ['Music', 'Arts', 'Physical Education (PE)', 'Health', 'Not Applicable'];
-            options.forEach(opt => select.add(new Option(opt, opt)));
-        } else if (area.includes('EPP') || area.includes('TLE')) {
-            container.style.display = 'block';
-            const options = ['Agriculture and Fishery Arts (AFA)', 'Family and Consumer Science (FCS)', 'Industrial Arts (IA)', 'Information and Communications Technology (ICT)', 'Not Applicable'];
-            options.forEach(opt => select.add(new Option(opt, opt)));
-        } else {
-            container.style.display = 'none';
-        }
-    }
-
+    // Format dates nicely
     function formatDates() {
-        const startVal = document.getElementById('startDate').value;
-        const endVal = document.getElementById('endDate').value;
+        const start = document.getElementById('startDate').value;
+        const end = document.getElementById('endDate').value;
         const display = document.getElementById('dateDisplay');
         
-        if (startVal && endVal) {
-            const options = { day: '2-digit', month: 'short', year: 'numeric' };
-            const d1 = new Date(startVal).toLocaleDateString('en-GB', options).replace(/ /g, '/');
-            const d2 = new Date(endVal).toLocaleDateString('en-GB', options).replace(/ /g, '/');
+        if (start && end) {
+            const d1 = new Date(start).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            const d2 = new Date(end).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
             display.innerText = `${d1} to ${d2}`;
         } else {
-            display.innerText = "Enter inclusive dates of the Lesson Plan!";
+            display.innerText = 'Enter inclusive dates of the Lesson Plan!';
         }
     }
 
+    // Handle dynamic MAPEH / EPP elements
+    function handleAreaChange() {
+        const area = document.getElementById('learningArea').value;
+        const elemContainer = document.getElementById('elementContainer');
+        const elemSelect = document.getElementById('elementSelect');
+        
+        elemSelect.innerHTML = '<option value="" disabled selected>Select Element here!</option>';
+
+        if (area === 'MAPEH') {
+            elemContainer.style.display = 'block';
+            ['Music', 'Arts', 'Physical Education (PE)', 'Health'].forEach(item => {
+                elemSelect.innerHTML += `<option value="${item}">${item}</option>`;
+            });
+        } else if (area === 'EPP' || area === 'TLE') {
+            elemContainer.style.display = 'block';
+            ['ICT', 'Agriculture & Fishery Arts', 'Home Economics', 'Industrial Arts'].forEach(item => {
+                elemSelect.innerHTML += `<option value="${item}">${item}</option>`;
+            });
+        } else {
+            elemContainer.style.display = 'none';
+        }
+    }
+
+    // Add Time Schedule
     function addTimeSchedule() {
         const sh = document.getElementById('startHour').value;
         const sm = document.getElementById('startMin').value;
@@ -922,131 +981,185 @@
         const em = document.getElementById('endMin').value;
         const ea = document.getElementById('endAmpm').value;
 
-        const timestampStr = `${sh}:${sm} ${sa} - ${eh}:${em} ${ea}`;
-        
-        if(!dynamicTimeSchedules.includes(timestampStr)) {
-            dynamicTimeSchedules.push(timestampStr);
+        const timeStr = `${sh}:${sm} ${sa} - ${eh}:${em} ${ea}`;
+        if(!timeSchedules.includes(timeStr)) {
+            timeSchedules.push(timeStr);
             renderTimeTags();
         }
     }
 
-    function removeTimeSchedule(index) {
-        dynamicTimeSchedules.splice(index, 1);
+    function removeTime(index) {
+        timeSchedules.splice(index, 1);
         renderTimeTags();
     }
 
     function renderTimeTags() {
         const container = document.getElementById('timeTagsContainer');
-        container.innerHTML = '';
-        dynamicTimeSchedules.forEach((time, index) => {
-            container.innerHTML += `
-                <div class="time-tag">
-                    ${time} <span onclick="removeTimeSchedule(${index})">&times;</span>
-                </div>
-            `;
+        container.innerHTML = timeSchedules.map((t, i) => `
+            <div class="time-tag">
+                ${t} <span onclick="removeTime(${i})">&times;</span>
+            </div>
+        `).join('');
+    }
+
+    // Helper to get checked box values
+    function getCheckedValues(groupId) {
+        const checkboxes = document.querySelectorAll(`#${groupId} input[type="checkbox"]:checked`);
+        return Array.from(checkboxes).map(cb => cb.value);
+    }
+
+    // Save All Recent Entries
+    function saveCurrentEntries() {
+        const data = {
+            teacherName: document.getElementById('teacherName').value,
+            gradeLevel: document.getElementById('gradeLevel').value,
+            sectionName: document.getElementById('sectionName').value,
+            teacherPosition: document.getElementById('teacherPosition').value,
+            schoolYear: document.getElementById('schoolYear').value,
+            schoolHead: document.getElementById('schoolHead').value,
+            headPosition: document.getElementById('headPosition').value,
+            startDate: document.getElementById('startDate').value,
+            endDate: document.getElementById('endDate').value,
+            schoolName: document.getElementById('schoolName').value,
+            learningArea: document.getElementById('learningArea').value,
+            elementSelect: document.getElementById('elementSelect').value,
+            termSelect: document.getElementById('termSelect').value,
+            weekSelect: document.getElementById('weekSelect').value,
+            timeSchedules: timeSchedules,
+            learningCompetency: document.getElementById('learningCompetency').value,
+            performanceStandard: document.getElementById('performanceStandard').value,
+            contentStandard: document.getElementById('contentStandard').value,
+            strengths: getCheckedValues('strengthsGroup'),
+            barriers: getCheckedValues('barriersGroup'),
+            interests: getCheckedValues('interestsGroup'),
+            frameworkSelect: document.getElementById('frameworkSelect').value
+        };
+
+        localStorage.setItem('kensanity_ilaw_saved_entries', JSON.stringify(data));
+        alert('All entries saved successfully!');
+    }
+
+    // Auto-Fill Saved Entries
+    function loadSavedEntries() {
+        const saved = localStorage.getItem('kensanity_ilaw_saved_entries');
+        if (!saved) {
+            alert('No saved entries found!');
+            return;
+        }
+
+        const data = JSON.parse(saved);
+
+        document.getElementById('teacherName').value = data.teacherName || '';
+        document.getElementById('gradeLevel').value = data.gradeLevel || '';
+        document.getElementById('sectionName').value = data.sectionName || '';
+        document.getElementById('teacherPosition').value = data.teacherPosition || '';
+        document.getElementById('schoolYear').value = data.schoolYear || '';
+        document.getElementById('schoolHead').value = data.schoolHead || '';
+        document.getElementById('headPosition').value = data.headPosition || '';
+        document.getElementById('startDate').value = data.startDate || '';
+        document.getElementById('endDate').value = data.endDate || '';
+        formatDates();
+
+        document.getElementById('schoolName').value = data.schoolName || '';
+        document.getElementById('learningArea').value = data.learningArea || '';
+        handleAreaChange();
+        
+        if (data.elementSelect) {
+            document.getElementById('elementSelect').value = data.elementSelect;
+        }
+
+        document.getElementById('termSelect').value = data.termSelect || '';
+        document.getElementById('weekSelect').value = data.weekSelect || '';
+
+        timeSchedules = data.timeSchedules || [];
+        renderTimeTags();
+
+        document.getElementById('learningCompetency').value = data.learningCompetency || '';
+        document.getElementById('performanceStandard').value = data.performanceStandard || '';
+        document.getElementById('contentStandard').value = data.contentStandard || '';
+
+        // Restore checkboxes
+        restoreCheckboxes('strengthsGroup', data.strengths || []);
+        restoreCheckboxes('barriersGroup', data.barriers || []);
+        restoreCheckboxes('interestsGroup', data.interests || []);
+
+        document.getElementById('frameworkSelect').value = data.frameworkSelect || '';
+
+        alert('Entries populated from saved data!');
+    }
+
+    function restoreCheckboxes(groupId, values) {
+        const checkboxes = document.querySelectorAll(`#${groupId} input[type="checkbox"]`);
+        checkboxes.forEach(cb => {
+            cb.checked = values.includes(cb.value);
         });
     }
 
-    function getSelectedCheckboxes(groupId) {
-        const checked = [];
-        document.querySelectorAll(`#${groupId} input:checked`).forEach(cb => {
-            checked.push(cb.value);
-        });
-        return checked.length > 0 ? checked.join(', ') : 'Not Specific';
-    }
-
+    // Generate AI Prompt Function
     function generatePrompt() {
-        const teacherName = document.getElementById('teacherName').value || "[Teacher's Name]";
-        const gradeLevel = document.getElementById('gradeLevel').value || "[Grade Level]";
-        const sectionName = document.getElementById('sectionName').value || "[Section Name]";
-        const teacherPos = document.getElementById('teacherPosition').value || "[Position]";
-        const schoolYear = document.getElementById('schoolYear').value || "[School Year]";
-        const schoolHead = document.getElementById('schoolHead').value || "[School Head]";
-        const headPosition = document.getElementById('headPosition').value || "[Head Position]";
+        const teacherName = document.getElementById('teacherName').value || '[Teacher Name]';
+        const gradeLevel = document.getElementById('gradeLevel').value || '[Grade Level]';
+        const sectionName = document.getElementById('sectionName').value || '[Section]';
+        const teacherPosition = document.getElementById('teacherPosition').value || '[Position]';
+        const schoolYear = document.getElementById('schoolYear').value || '[School Year]';
+        const schoolHead = document.getElementById('schoolHead').value || '[School Head]';
+        const headPosition = document.getElementById('headPosition').value || '[Head Position]';
         const dateRange = document.getElementById('dateDisplay').innerText;
-        const schoolName = document.getElementById('schoolName').value || "[School Name]";
-        const learningArea = document.getElementById('learningArea').value || "[Learning Area]";
+        const schoolName = document.getElementById('schoolName').value || '[School Name]';
+        const learningArea = document.getElementById('learningArea').value || '[Learning Area]';
+        const elementVal = document.getElementById('elementSelect').value;
+        const term = document.getElementById('termSelect').value || '[Term]';
+        const week = document.getElementById('weekSelect').value || '[Week]';
+        const times = timeSchedules.length > 0 ? timeSchedules.join(', ') : '[Time Schedule]';
+        const competency = document.getElementById('learningCompetency').value || '[Learning Competency]';
+        const perfStandard = document.getElementById('performanceStandard').value || '[Performance Standard]';
+        const contentStandard = document.getElementById('contentStandard').value || '[Content Standard]';
         
-        const elementSelect = document.getElementById('elementSelect').value;
-        const elementText = document.getElementById('elementContainer').style.display !== 'none' && elementSelect ? `Element: ${elementSelect}\n` : '';
-        
-        const term = document.getElementById('termSelect').value || "[Term]";
-        const week = document.getElementById('weekSelect').value || "[Week]";
-        
-        const timeScheduleStr = dynamicTimeSchedules.length > 0 ? dynamicTimeSchedules.join(', ') : "[No schedule sessions appended]";
-        
-        const learningCompetencyValue = document.getElementById('learningCompetency').value || "[Not Specified]";
-        const performanceStandardValue = document.getElementById('performanceStandard').value || "[Not Specified]";
-        const contentStandardValue = document.getElementById('contentStandard').value || "[Not Specified]";
+        const strengths = getCheckedValues('strengthsGroup').join(', ') || 'General Learners';
+        const barriers = getCheckedValues('barriersGroup').join(', ') || 'Standard classroom conditions';
+        const interests = getCheckedValues('interestsGroup').join(', ') || 'General activities';
+        const framework = document.getElementById('frameworkSelect').value || 'Auto-select';
 
-        const strengths = getSelectedCheckboxes('strengthsGroup');
-        const barriers = getSelectedCheckboxes('barriersGroup');
-        const interests = getSelectedCheckboxes('interestsGroup');
-        const framework = document.getElementById('frameworkSelect').value || "Auto-select: Let AI choose the best framework!";
+        const areaWithElem = elementVal ? `${learningArea} (${elementVal})` : learningArea;
 
-        const prompt = `Act as an experienced master teacher, curriculum designer, and expert AI Lesson Plan Architect. Generate a complete, highly-detailed, and structural ILAW Lesson Plan customized precisely using the administrative metadata, curricular framework metrics, and student characteristics profile provided below.
+        const generatedText = `Acts as an expert DepEd K to 12 / MATATAG Curriculum Lesson Plan Generator.
 
-### ADMINISTRATIVE METADATA PROFILE:
-- School Name: ${schoolName}
-- Teacher Name: ${teacherName} (${teacherPos})
-- Grade Level & Section: ${gradeLevel} - ${sectionName}
-- Learning Area / Subject: ${learningArea}
-${elementText}- Term context: ${term} | Schedule Timestamps Block: ${timeScheduleStr}
-- Implementation Scope: ${week}
-- Inclusive Tracking Dates: ${dateRange}
-- Approving Authority: ${schoolHead} (${headPosition})
-- Selected Pedagogical Framework Focus: ${framework}
+Generates an ILAW Lesson Plan using the following parameters:
 
-### CURRICULAR ANCHORS & STANDARDS CONTEXT:
-- Provided Learning Competency: ${learningCompetencyValue}
-- Provided Performance Standard: ${performanceStandardValue}
-- Provided Content Standard: ${contentStandardValue}
+Teacher's Name: ${teacherName}
+Teacher's Position: ${teacherPosition}
+Grade Level: ${gradeLevel}
+Section: ${sectionName}
+School Year: ${schoolYear}
+School Head: ${schoolHead}
+School Head's Position: ${headPosition}
+Inclusive Dates: ${dateRange}
+School Name: ${schoolName}
+Learning Area: ${areaWithElem}
+Term: ${term}
+Week: ${week}
+Time Schedule: ${times}
 
-### LEARNERS CONTEXTUAL BEHAVIORAL PROFILE:
-- Demonstrated Learner Strengths: ${strengths}
-- Identified Potential Barriers to Learning: ${barriers}
-- Core Student Interest Categories: ${interests}
+Learning Competency:
+${competency}
 
-### STRUCTURAL ARCHITECTURE INSTRUCTIONS:
-Construct the Lesson Plan precisely as a 5-column Markdown Table. 
-The column arrangement must follow this alignment order:
-Column 1: Components/Headers
-Column 2: Session 1 Content
-Column 3: Session 2 Content
-Column 4: Session 3 Content
-Column 5: Session 4 Content
+Performance Standard:
+${perfStandard}
 
-For Column 1, construct the structural components linearly using these exact headers:
-1. Topic (Create a highly creative, vivid title matching the core lesson theme and standards context)
-2. Declaration of AI Use (Include complete clear instructional citations detailing where AI was utilized for content compilation, digital asset visualization, and simulation structures)
-3. Intentions (Define expected pedagogical achievements linked cleanly with core competency limits)
-4. Learning Competency and Curriculum Standards (Directly analyze, decompose, and map the explicit standards provided: Competency: "${learningCompetencyValue}", Performance: "${performanceStandardValue}", Content: "${contentStandardValue}")
-5. Learning Objectives (Explicitly track 3 distinct measurable outcomes per session based on these standards: Knowledge-based cognitive targets, Skill-based operational targets, and Attitude/Affective targets)
-6. Learner Context (Write randomized, dynamically positive descriptive profiles tracking how students respond to ongoing lessons, mapping out how their specific strengths, interests, and stated learning barriers are directly managed)
-7. Learning Experience (Incorporate direct instruction scripts, guided application projects, and individual metrics across each session matching the core content framework)
-8. Pre-Lesson
-9. Flow
-10. Learning Resources
-11. Opportunities for Integration
-12. Assessment
-13. Formative Assessment
-14. Ways Forward
-15. Extended Learning Opportunities
-16. Reflections
+Content Standard:
+${contentStandard}
 
-### COMPREHENSIVE TEXTEXPANSION REQUIREMENTS (CRITICAL FOR PORTFOLIO AND OBSERVATION REVIEW):
-For the multi-session items ("Pre-Lesson", "Flow", "Learning Resources", "Opportunities for Integration", "Assessment", "Formative Assessment", "Ways Forward", "Extended Learning Opportunities", and "Reflections"), write extensive, highly granular, long paragraphs unique to every distinct session column (Sessions 1 to 4). Do not leave cells empty or use repetitive placeholders across session columns. Ensure every component aligns explicitly back to the designated Content Standard, Performance Standard, and Learning Competency provided in the prompt metadata.
+Learner Context:
+- Strengths: ${strengths}
+- Barriers: ${barriers}
+- Interests: ${interests}
 
-Detailed Segment Design Paradigms:
-- Pre-Lesson (Teacher's Active Point of View): Detail exact dialogue scripts, attention-grabbing opening transitions, board prompts, and motivational sequences. Format example: The teacher will display a vibrant graphic on the screen, project their voice energetically, and say, "Welcome back, discoverers! Look closely at the image on the slide... what secret is hidden inside?"
-- Flow (Teacher's Operational Point of View): Compose highly descriptive, multi-paragraph instructional workflows applying the selected framework (${framework}). Seamlessly weave in explicit strategies to: make objectives clear to young minds, scaffold guided practice tasks completely before independent performance, continuously inspect learner well-being/mastery, tie current work directly to historical prerequisite lessons, design active physical collaborations, spark internal metacognitive reflections on why the topic matters, and build adaptive inclusions ensuring every learner's barrier is bridged.
-- Learning Resources: Explicitly list complete primary assets, contingency configurations, fallback manual worksheets, and digital alternative kits prepared for emergencies.
-- Opportunities for Integration: Detail creative interdisciplinary bridges. Explicitly outline integration targets into adjacent areas (e.g., Mathematics integration via structural quantification, Science integration through ecological connectivity, or Language integration through systemic vocabulary).
-- Assessment & Formative Assessment: Author rich, multi-paragraph operational rubrics alongside complete creative text questions (multiple-choice or alternative response setups) that feature diverse scaffolding response adaptations, small group diagnostic breakdowns, and visual prompts designed to protect inclusion standards.
-- Ways Forward & Extended Learning Opportunities: Provide highly targeted remediation paths, rapid multi-tiered intervention systems for tracking student gaps, and imaginative real-world exploration projects extending beyond school bounds.
-- Reflections (Authentic Self-Assessment): Write deeply reflective, long diagnostic summaries focusing on pacing tweaks, tracking student behavioral adjustments to technology resources, notes for sharing outcomes with parent associations, and specific tactical questions reserved for an instructional coach or Master Teacher.`;
+Teaching Framework: ${framework}
 
-        document.getElementById('promptOutput').innerText = prompt;
+Instructions:
+Fill in with tags <> on this document. Strictly lock existing document formatting. If content is long, stretch height for the entire row. Rename file as "my-ilaw01.xlsx".`;
+
+        document.getElementById('promptOutput').innerText = generatedText;
         document.getElementById('promptModal').style.display = 'flex';
     }
 
@@ -1057,20 +1170,29 @@ Detailed Segment Design Paradigms:
     function copyPrompt() {
         const text = document.getElementById('promptOutput').innerText;
         navigator.clipboard.writeText(text).then(() => {
-            alert('AI Prompt copied successfully to clipboard!');
-        }).catch(err => {
-            alert('Failed to copy text. Please select manually.');
+            alert('Prompt copied to clipboard!');
+        }).catch(() => {
+            alert('Failed to copy prompt.');
         });
     }
 
     function clearForm() {
         document.getElementById('promptForm').reset();
-        document.getElementById('elementContainer').style.display = 'none';
-        document.getElementById('dateDisplay').innerText = "Enter inclusive dates of the Lesson Plan!";
-        dynamicTimeSchedules = [];
+        timeSchedules = [];
         renderTimeTags();
-        document.getElementById('teacherName').focus();
+        document.getElementById('dateDisplay').innerText = 'Enter inclusive dates of the Lesson Plan!';
+        document.getElementById('elementContainer').style.display = 'none';
     }
+
+    // Simulated Visitor Counter
+    let count = 12847;
+    setInterval(() => {
+        if(Math.random() > 0.6) {
+            count++;
+            document.getElementById('visitorCounter').innerText = count.toString().padStart(6, '0');
+        }
+    }, 4000);
+    document.getElementById('visitorCounter').innerText = count.toString().padStart(6, '0');
 </script>
 
 </body>
