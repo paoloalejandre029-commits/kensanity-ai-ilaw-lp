@@ -3,7 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
+    <link id="favicon" rel="icon" type="image/png">
+    <script>
+        (function() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 64;
+            canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+            ctx.font = '52px serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🔥', 32, 36);
+            document.getElementById('favicon').href = canvas.toDataURL('image/png');
+        })();
+    </script>
     <title>KENSANITY AI ILAW LP PROMPT GENERATOR</title>
     <style>
         :root {
@@ -90,4 +103,520 @@
             text-decoration: none;
             padding: 6px 12px;
             border-radius: 10px;
-            background: rgba(255
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 168, 150, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .fb-follow-link:hover {
+            background: rgba(0, 168, 150, 0.08);
+            border-color: var(--teal);
+            box-shadow: 0 0 10px rgba(0, 168, 150, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .fb-logo-img {
+            width: 55px;
+            height: auto;
+            display: block;
+        }
+
+        .fb-follow-text {
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .fb-follow-link:hover .fb-follow-text {
+            color: var(--light-violet);
+        }
+
+        /* Real Visitor Counter Widget Styled to Match */
+        .visitor-counter-box {
+            background: rgba(247, 37, 133, 0.05);
+            border: 2px dashed var(--fuchsia);
+            padding: 8px 16px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 160px;
+            box-shadow: 0 0 10px rgba(247, 37, 133, 0.1);
+        }
+
+        .visitor-counter-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--light-violet);
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+            font-weight: bold;
+        }
+
+        .visitor-count-display {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--neon-green);
+            text-shadow: 0 0 8px rgba(112, 224, 0, 0.6);
+            letter-spacing: 2px;
+        }
+
+        /* Top Action Button: Enter Saved Entries */
+        .btn-enter-saved {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(0, 168, 150, 0.2), rgba(58, 12, 163, 0.4));
+            color: var(--neon-green);
+            border: 2px solid var(--teal);
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-enter-saved:hover {
+            background: var(--teal);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(0, 168, 150, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--light-violet);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"], input[type="date"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--teal);
+            background-color: rgba(0, 168, 150, 0.1);
+            color: #fff;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--teal);
+            background-color: var(--select-bg) !important;
+            color: #ffffff !important;
+            font-weight: bold !important;
+            font-style: italic !important;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        select option {
+            background-color: var(--select-bg) !important;
+            color: #ffffff !important;
+            font-weight: bold !important;
+            font-style: italic !important;
+        }
+
+        input::placeholder, textarea::placeholder {
+            font-style: italic;
+            color: #a0a0a0;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--fuchsia);
+            box-shadow: 0 0 8px var(--fuchsia);
+        }
+
+        .date-range-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .date-range-container input {
+            flex: 1;
+        }
+
+        .date-display {
+            margin-top: 5px;
+            font-size: 0.85rem;
+            color: var(--neon-green);
+            font-style: italic;
+        }
+
+        .time-picker-wrapper {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed var(--indigo);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .time-picker-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .time-picker-block {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .time-select-group {
+            display: flex;
+            gap: 4px;
+        }
+
+        .time-select-group select {
+            padding: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .btn-add-time {
+            background-color: var(--teal);
+            color: white;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            height: 40px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .btn-add-time:hover {
+            box-shadow: 0 0 8px var(--teal);
+        }
+
+        .time-tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .time-tag {
+            background: var(--indigo);
+            border: 1px solid var(--light-violet);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .time-tag span {
+            cursor: pointer;
+            color: var(--fuchsia);
+            font-weight: bold;
+        }
+
+        .checkbox-group {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--indigo);
+            max-height: 180px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        @media (min-width: 600px) {
+            .checkbox-group {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-item input {
+            accent-color: var(--fuchsia);
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-generate {
+            background-color: var(--orange);
+            color: white;
+        }
+
+        .btn-generate:hover {
+            opacity: 0.9;
+            box-shadow: 0 0 12px var(--orange);
+        }
+
+        /* Fuchsia Pink Save Button */
+        .btn-save {
+            background-color: var(--fuchsia);
+            color: white;
+            box-shadow: 0 0 8px rgba(247, 37, 133, 0.4);
+        }
+
+        .btn-save:hover {
+            opacity: 0.95;
+            box-shadow: 0 0 15px var(--fuchsia);
+        }
+
+        .btn-clear {
+            background-color: transparent;
+            color: var(--light-violet);
+            border: 2px solid var(--light-violet);
+        }
+
+        .btn-clear:hover {
+            background: rgba(224, 170, 255, 0.1);
+        }
+
+        .download-box {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 15px;
+        }
+
+        .btn-download {
+            background-color: transparent;
+            color: var(--neon-green);
+            border: 2px dashed var(--neon-green);
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-download:hover {
+            background-color: rgba(112, 224, 0, 0.1);
+            box-shadow: 0 0 10px rgba(112, 224, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Modal Settings */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 3px solid var(--fuchsia);
+            border-radius: 15px;
+            width: 100%;
+            max-width: 750px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 0 25px var(--fuchsia);
+        }
+
+        .modal-header {
+            padding: 15px;
+            background: var(--indigo);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--fuchsia);
+        }
+
+        .modal-header h2 {
+            color: var(--neon-green);
+            font-size: 1.3rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+            background: #0f071e;
+        }
+
+        /* Modal Notice Box */
+        .modal-instruction-box {
+            background: rgba(112, 224, 0, 0.08);
+            border: 2px dashed var(--neon-green);
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            color: var(--neon-green);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        .prompt-text {
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            color: #e0d0ff;
+            line-height: 1.5;
+        }
+
+        .modal-footer {
+            padding: 15px;
+            background: var(--card-bg);
+            border-top: 1px solid #331a5e;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-copy {
+            background: var(--teal);
+            color: white;
+        }
+
+        .btn-copy:hover {
+            box-shadow: 0 0 10px var(--teal);
+        }
+
+        .btn-exit {
+            background: transparent;
+            color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+        }
+
+        .btn-exit:hover {
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        /* Fixed Footer Animated Marquee Container */
+        .marquee-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #090314;
+            border-top: 2px solid var(--fuchsia);
+            padding: 10px 0;
+            overflow: hidden;
+            z-index: 999;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            white-space: nowrap;
+            padding-left: 100%;
+            animation: marqueeEffect 35s linear infinite;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .marquee-content span {
+            color: var(--neon-green);
+        }
+
+        .marquee-content em {
+            color: var(--orange);
+            font-style: normal;
+        }
+
+        @keyframes marqueeEffect {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        .marquee-footer:hover .marquee-content {
+            animation-play-state: paused;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <h1>KENSANITY AI ILAW LP PROMPT GENERATOR</h1>
+    </div>
+    <div class="sub-header">Elementary Grade Level Only!</div>
+
+    <!-- Promo Banner Row containing Facebook and Visitor Counter Widgets -->
+    <div class="promo-counter-row">
+        <!-- Left: Facebook Clickable Link Banner -->
+        <a href="https://www.facebook.com/share/19MKU64Jno/" target="_blank" rel="noopener noreferrer" class="fb-follow-link">
+            <img src="fb-logo trans.png" alt="Facebook Logo" class="fb-logo-img">
+            <span class="fb-follow-text">Follow Kensanity Reels, atbp. on Facebook!</span>
+        </a>
+
+        <!-- Right: Real Visitors Counter Widget -->
+        <div class="visitor-counter-box">
+            <div class="visitor-counter-title
