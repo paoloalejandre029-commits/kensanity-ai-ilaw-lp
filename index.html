@@ -3,20 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link id="favicon" rel="icon" type="image/png">
-    <script>
-        (function() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 64;
-            canvas.height = 64;
-            const ctx = canvas.getContext('2d');
-            ctx.font = '52px serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText('🔥', 32, 36);
-            document.getElementById('favicon').href = canvas.toDataURL('image/png');
-        })();
-    </script>
     <title>KENSANITY AI ILAW LP PROMPT GENERATOR</title>
     <style>
         :root {
@@ -619,4 +605,595 @@
 
         <!-- Right: Real Visitors Counter Widget -->
         <div class="visitor-counter-box">
-            <div class="visitor-counter-title
+            <div class="visitor-counter-title">⚡ Total Visitors</div>
+            <div class="visitor-count-display" id="visitorCounter">000000</div>
+        </div>
+    </div>
+
+    <!-- Enter Saved Entries Button -->
+    <button type="button" class="btn-enter-saved" onclick="loadSavedEntries()">
+        📂 Enter Saved Entries (Auto-Fill)
+    </button>
+
+    <form id="promptForm" onsubmit="event.preventDefault();">
+        
+        <!-- Teacher Name -->
+        <div class="form-group">
+            <label for="teacherName">Teacher's Name</label>
+            <input type="text" id="teacherName" placeholder="Teacher's Name">
+        </div>
+
+        <!-- Grade Level -->
+        <div class="form-group">
+            <label for="gradeLevel">Grade Level</label>
+            <select id="gradeLevel">
+                <option value="" disabled selected>Select Grade level!</option>
+                <option value="Grade 1">Grade 1</option>
+                <option value="Grade 2">Grade 2</option>
+                <option value="Grade 3">Grade 3</option>
+                <option value="Grade 4">Grade 4</option>
+                <option value="Grade 5">Grade 5</option>
+                <option value="Grade 6">Grade 6</option>
+            </select>
+        </div>
+
+        <!-- Section Name -->
+        <div class="form-group">
+            <label for="sectionName">Section Name</label>
+            <input type="text" id="sectionName" placeholder="Enter Section here!">
+        </div>
+
+        <!-- Teacher Position -->
+        <div class="form-group">
+            <label for="teacherPosition">Teacher's Position</label>
+            <select id="teacherPosition">
+                <option value="" disabled selected>Select Teacher's position here!</option>
+                <option value="Teacher I">Teacher I</option>
+                <option value="Teacher II">Teacher II</option>
+                <option value="Teacher III">Teacher III</option>
+                <option value="Teacher IV">Teacher IV</option>
+                <option value="Teacher V">Teacher V</option>
+                <option value="Teacher VI">Teacher VI</option>
+                <option value="Teacher VII">Teacher VII</option>
+                <option value="Master Teacher I">Master Teacher I</option>
+                <option value="Master Teacher II">Master Teacher II</option>
+                <option value="Master Teacher III">Master Teacher III</option>
+                <option value="Master Teacher IV">Master Teacher IV</option>
+                <option value="Master Teacher V">Master Teacher V</option>
+            </select>
+        </div>
+
+        <!-- School Year -->
+        <div class="form-group">
+            <label for="schoolYear">School Year</label>
+            <select id="schoolYear">
+                <option value="" disabled selected>Select School Year here!</option>
+                <option value="2026-2027">2026-2027</option>
+                <option value="2027-2028">2027-2028</option>
+                <option value="2028-2029">2028-2029</option>
+                <option value="2029-2030">2029-2030</option>
+                <option value="2030-2031">2030-2031</option>
+                <option value="2031-2032">2031-2032</option>
+                <option value="2032-2033">2032-2033</option>
+                <option value="2033-2034">2033-2034</option>
+            </select>
+        </div>
+
+        <!-- School Head Name -->
+        <div class="form-group">
+            <label for="schoolHead">School Head's Name</label>
+            <input type="text" id="schoolHead" placeholder="Enter name of school head here!">
+        </div>
+
+        <!-- School Head Position -->
+        <div class="form-group">
+            <label for="headPosition">School Head's Position</label>
+            <select id="headPosition">
+                <option value="" disabled selected>Select School Head's position here!</option>
+                <option value="TIC">TIC</option>
+                <option value="Head Teacher I">Head Teacher I</option>
+                <option value="Head Teacher II">Head Teacher II</option>
+                <option value="Head Teacher III">Head Teacher III</option>
+                <option value="School Principal I">School Principal I</option>
+                <option value="School Principal II">School Principal II</option>
+                <option value="School Principal III">School Principal III</option>
+                <option value="School Principal IV">School Principal IV</option>
+            </select>
+        </div>
+
+        <!-- Inclusive Dates -->
+        <div class="form-group">
+            <label>Inclusive Dates of the Lesson Plan</label>
+            <div class="date-range-container">
+                <input type="date" id="startDate" onchange="formatDates()">
+                <span style="color: var(--light-violet)">to</span>
+                <input type="date" id="endDate" onchange="formatDates()">
+            </div>
+            <div id="dateDisplay" class="date-display">Enter inclusive dates of the Lesson Plan!</div>
+        </div>
+
+        <!-- School Name -->
+        <div class="form-group">
+            <label for="schoolName">School Name</label>
+            <input type="text" id="schoolName" placeholder="Enter School Name here!">
+        </div>
+
+        <!-- Learning Area -->
+        <div class="form-group">
+            <label for="learningArea">Learning Area/Subject</label>
+            <select id="learningArea" onchange="handleAreaChange()">
+                <option value="" disabled selected>Select Learning Area/Subject here!</option>
+                <option value="Language">Language</option>
+                <option value="Reading and Literacy">Reading and Literacy</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Makabansa">Makabansa</option>
+                <option value="Filipino">Filipino</option>
+                <option value="English">English</option>
+                <option value="Science">Science</option>
+                <option value="Araling Panlipunan">Araling Panlipunan</option>
+                <option value="MAPEH">MAPEH</option>
+                <option value="EPP">EPP</option>
+                <option value="TLE">TLE</option>
+                <option value="Good Manners and Right Conduct (GMRC)">Good Manners and Right Conduct (GMRC)</option>
+            </select>
+        </div>
+
+        <!-- Element Selection -->
+        <div class="form-group" id="elementContainer" style="display: none;">
+            <label for="elementSelect">Element</label>
+            <select id="elementSelect">
+                <option value="" disabled selected>Select Element here!</option>
+            </select>
+        </div>
+
+        <!-- Term Selection -->
+        <div class="form-group">
+            <label for="termSelect">Term</label>
+            <select id="termSelect">
+                <option value="" disabled selected>Select Term here!</option>
+                <option value="Term 1">Term 1</option>
+                <option value="Term 2">Term 2</option>
+                <option value="Term 3">Term 3</option>
+            </select>
+        </div>
+
+        <!-- Week Selection -->
+        <div class="form-group">
+            <label for="weekSelect">Week</label>
+            <select id="weekSelect">
+                <option value="" disabled selected>Select Week here!</option>
+                <script>
+                    for(let i=1; i<=75; i++) {
+                        document.write(`<option value="Week ${i}">Week ${i}</option>`);
+                    }
+                </script>
+            </select>
+        </div>
+
+        <!-- Subject Time Schedule Multi-Picker -->
+        <div class="form-group">
+            <label>Subject's Time Schedule</label>
+            <div class="time-picker-wrapper">
+                <div class="time-picker-row">
+                    <!-- Start Time -->
+                    <div class="time-picker-block">
+                        <span style="font-size:0.8rem; display:block; margin-bottom:4px; color:var(--teal)">From:</span>
+                        <div class="time-select-group">
+                            <select id="startHour">
+                                <script>for(let h=1; h<=12; h++) document.write(`<option value="${h.toString().padStart(2,'0')}">${h.toString().padStart(2,'0')}</option>`);</script>
+                            </select>
+                            <select id="startMin">
+                                <script>for(let m=0; m<60; m+=5) document.write(`<option value="${m.toString().padStart(2,'0')}">${m.toString().padStart(2,'0')}</option>`);</script>
+                            </select>
+                            <select id="startAmpm">
+                                <option value="AM">AM</option>
+                                <option value="PM">PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- End Time -->
+                    <div class="time-picker-block">
+                        <span style="font-size:0.8rem; display:block; margin-bottom:4px; color:var(--fuchsia)">To:</span>
+                        <div class="time-select-group">
+                            <select id="endHour">
+                                <script>for(let h=1; h<=12; h++) document.write(`<option value="${h.toString().padStart(2,'0')}">${h.toString().padStart(2,'0')}</option>`);</script>
+                            </select>
+                            <select id="endMin">
+                                <script>for(let m=0; m<60; m+=5) document.write(`<option value="${m.toString().padStart(2,'0')}">${m.toString().padStart(2,'0')}</option>`);</script>
+                            </select>
+                            <select id="endAmpm">
+                                <option value="AM">AM</option>
+                                <option value="PM" selected>PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-add-time" onclick="addTimeSchedule()">Add Time</button>
+                </div>
+
+                <div id="timeTagsContainer" class="time-tags-container"></div>
+            </div>
+        </div>
+
+        <!-- Learning Competency -->
+        <div class="form-group">
+            <label for="learningCompetency">Learning Competency</label>
+            <textarea id="learningCompetency" placeholder="Insert learning competency here!"></textarea>
+        </div>
+
+        <!-- Performance Standard -->
+        <div class="form-group">
+            <label for="performanceStandard">Performance Standard</label>
+            <textarea id="performanceStandard" placeholder="Insert performance standard here!"></textarea>
+        </div>
+
+        <!-- Content Standard -->
+        <div class="form-group">
+            <label for="contentStandard">Content Standard</label>
+            <textarea id="contentStandard" placeholder="Insert content standard here!"></textarea>
+        </div>
+
+        <!-- Learner Strengths -->
+        <div class="form-group">
+            <label>Learner Strengths (Select multiple if applicable)</label>
+            <div class="checkbox-group" id="strengthsGroup">
+                <label class="checkbox-item"><input type="checkbox" value="Visual Learners"> Visual Learners</label>
+                <label class="checkbox-item"><input type="checkbox" value="Auditory Learners"> Auditory Learners</label>
+                <label class="checkbox-item"><input type="checkbox" value="Kinesthetic/Hands-on Learners"> Kinesthetic/Hands-on Learners</label>
+                <label class="checkbox-item"><input type="checkbox" value="Strong collaboration skills"> Strong collaboration skills</label>
+                <label class="checkbox-item"><input type="checkbox" value="Highly participative in class discussions"> Highly participative in class discussions</label>
+                <label class="checkbox-item"><input type="checkbox" value="Creative and artistic skills"> Creative and artistic skills</label>
+                <label class="checkbox-item"><input type="checkbox" value="Good analytical or logical reasoning"> Good analytical or logical reasoning</label>
+            </div>
+        </div>
+
+        <!-- Barriers to Learning -->
+        <div class="form-group">
+            <label>Possible Barriers to Learning (Select multiple if applicable)</label>
+            <div class="checkbox-group" id="barriersGroup">
+                <label class="checkbox-item"><input type="checkbox" value="Limited access to digital materials"> Limited access to digital materials</label>
+                <label class="checkbox-item"><input type="checkbox" value="Diverse reading comprehension levels"> Diverse reading comprehension levels</label>
+                <label class="checkbox-item"><input type="checkbox" value="Short attention spans"> Short attention spans</label>
+                <label class="checkbox-item"><input type="checkbox" value="Language barriers / Mother Tongue transition"> Language barriers / Mother Tongue transition</label>
+                <label class="checkbox-item"><input type="checkbox" value="Socio-economic challenges"> Socio-economic challenges</label>
+                <label class="checkbox-item"><input type="checkbox" value="Hyperactivity or easily distracted environments"> Hyperactivity or easily distracted environments</label>
+            </div>
+        </div>
+
+        <!-- Learners Interest -->
+        <div class="form-group">
+            <label>Navigating Learners' Interest (Select multiple if applicable)</label>
+            <div class="checkbox-group" id="interestsGroup">
+                <label class="checkbox-item"><input type="checkbox" value="Interactive digital games and gamified quizzes"> Interactive digital games and gamified quizzes</label>
+                <label class="checkbox-item"><input type="checkbox" value="Storytelling, legends, and colorful picture books"> Storytelling, legends, and colorful picture books</label>
+                <label class="checkbox-item"><input type="checkbox" value="Drawing, painting, and craft activities"> Drawing, painting, and craft activities</label>
+                <label class="checkbox-item"><input type="checkbox" value="Singing, rhythmic chants, and action songs"> Singing, rhythmic chants, and action songs</label>
+                <label class="checkbox-item"><input type="checkbox" value="Outdoor activities, roleplaying, and dynamic drama"> Outdoor activities, roleplaying, and dynamic drama</label>
+                <label class="checkbox-item"><input type="checkbox" value="Technology, gadgets, animations, and video clips"> Technology, gadgets, animations, and video clips</label>
+            </div>
+        </div>
+
+        <!-- Teaching Framework -->
+        <div class="form-group">
+            <label for="frameworkSelect">Teaching Framework</label>
+            <select id="frameworkSelect">
+                <option value="" disabled selected>Select Teaching Framework here!</option>
+                <option value="Auto-select: Let AI choose the best framework!">Auto-select: Let AI choose the best framework!</option>
+                <option value="4As: Activity, Analysis, Abstraction, Application">4As: Activity, Analysis, Abstraction, Application</option>
+                <option value="5Es: Engage, Explore, Explain, Elaborate, Evaluate">5Es: Engage, Explore, Explain, Elaborate, Evaluate</option>
+                <option value="Differentiated Instruction">Differentiated Instruction</option>
+                <option value="Inquiry-Based Learning">Inquiry-Based Learning</option>
+            </select>
+        </div>
+
+        <!-- Action Buttons with Save Button -->
+        <div class="btn-container">
+            <button type="button" class="btn-generate" onclick="generatePrompt()">Generate AI ILAW LP Prompts</button>
+            <button type="button" class="btn-save" onclick="saveCurrentEntries()">💾 Save Entries</button>
+            <button type="button" class="btn-clear" onclick="clearForm()">Clear</button>
+        </div>
+
+        <!-- Template Download Section -->
+        <div class="download-box">
+            <a href="ilaw_temp.xlsx" download="ilaw_temp.xlsx" class="btn-download">
+                📥 Download ILAW Template
+            </a>
+        </div>
+    </form>
+</div>
+
+<!-- Modal Dialog Box -->
+<div class="modal-overlay" id="promptModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Generated AI Master Prompt</h2>
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <!-- Instructions Card inside Modal -->
+            <div class="modal-instruction-box">
+                📌 Fill in with tags &lt;&gt; on this document. Strictly lock existing document formatting. If content is long, stretch height for the entire row. Rename file as "my-ilaw01.xlsx".
+            </div>
+            <pre class="prompt-text" id="promptOutput"></pre>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-copy" onclick="copyPrompt()">Copy Prompt</button>
+            <button class="btn-exit" onclick="closeModal()">Exit</button>
+        </div>
+    </div>
+</div>
+
+<!-- Marquee Footer -->
+<div class="marquee-footer">
+    <div class="marquee-content">
+        ✨ <span>KENSANITY AI ILAW LP PROMPT GENERATOR</span> — Crafting Quality Lesson Plans Made Effortless! <em>Follow Kensanity Reels, atbp. on Facebook!</em> 🌟
+    </div>
+</div>
+
+<script>
+    let timeSchedules = [];
+
+    // Format dates nicely
+    function formatDates() {
+        const start = document.getElementById('startDate').value;
+        const end = document.getElementById('endDate').value;
+        const display = document.getElementById('dateDisplay');
+        
+        if (start && end) {
+            const d1 = new Date(start).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            const d2 = new Date(end).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            display.innerText = `${d1} to ${d2}`;
+        } else {
+            display.innerText = 'Enter inclusive dates of the Lesson Plan!';
+        }
+    }
+
+    // Handle dynamic MAPEH / EPP elements
+    function handleAreaChange() {
+        const area = document.getElementById('learningArea').value;
+        const elemContainer = document.getElementById('elementContainer');
+        const elemSelect = document.getElementById('elementSelect');
+        
+        elemSelect.innerHTML = '<option value="" disabled selected>Select Element here!</option>';
+
+        if (area === 'MAPEH') {
+            elemContainer.style.display = 'block';
+            ['Music', 'Arts', 'Physical Education (PE)', 'Health'].forEach(item => {
+                elemSelect.innerHTML += `<option value="${item}">${item}</option>`;
+            });
+        } else if (area === 'EPP' || area === 'TLE') {
+            elemContainer.style.display = 'block';
+            ['ICT', 'Agriculture & Fishery Arts', 'Home Economics', 'Industrial Arts'].forEach(item => {
+                elemSelect.innerHTML += `<option value="${item}">${item}</option>`;
+            });
+        } else {
+            elemContainer.style.display = 'none';
+        }
+    }
+
+    // Add Time Schedule
+    function addTimeSchedule() {
+        const sh = document.getElementById('startHour').value;
+        const sm = document.getElementById('startMin').value;
+        const sa = document.getElementById('startAmpm').value;
+        const eh = document.getElementById('endHour').value;
+        const em = document.getElementById('endMin').value;
+        const ea = document.getElementById('endAmpm').value;
+
+        const timeStr = `${sh}:${sm} ${sa} - ${eh}:${em} ${ea}`;
+        if(!timeSchedules.includes(timeStr)) {
+            timeSchedules.push(timeStr);
+            renderTimeTags();
+        }
+    }
+
+    function removeTime(index) {
+        timeSchedules.splice(index, 1);
+        renderTimeTags();
+    }
+
+    function renderTimeTags() {
+        const container = document.getElementById('timeTagsContainer');
+        container.innerHTML = timeSchedules.map((t, i) => `
+            <div class="time-tag">
+                ${t} <span onclick="removeTime(${i})">&times;</span>
+            </div>
+        `).join('');
+    }
+
+    // Helper to get checked box values
+    function getCheckedValues(groupId) {
+        const checkboxes = document.querySelectorAll(`#${groupId} input[type="checkbox"]:checked`);
+        return Array.from(checkboxes).map(cb => cb.value);
+    }
+
+    // Save All Recent Entries
+    function saveCurrentEntries() {
+        const data = {
+            teacherName: document.getElementById('teacherName').value,
+            gradeLevel: document.getElementById('gradeLevel').value,
+            sectionName: document.getElementById('sectionName').value,
+            teacherPosition: document.getElementById('teacherPosition').value,
+            schoolYear: document.getElementById('schoolYear').value,
+            schoolHead: document.getElementById('schoolHead').value,
+            headPosition: document.getElementById('headPosition').value,
+            startDate: document.getElementById('startDate').value,
+            endDate: document.getElementById('endDate').value,
+            schoolName: document.getElementById('schoolName').value,
+            learningArea: document.getElementById('learningArea').value,
+            elementSelect: document.getElementById('elementSelect').value,
+            termSelect: document.getElementById('termSelect').value,
+            weekSelect: document.getElementById('weekSelect').value,
+            timeSchedules: timeSchedules,
+            learningCompetency: document.getElementById('learningCompetency').value,
+            performanceStandard: document.getElementById('performanceStandard').value,
+            contentStandard: document.getElementById('contentStandard').value,
+            strengths: getCheckedValues('strengthsGroup'),
+            barriers: getCheckedValues('barriersGroup'),
+            interests: getCheckedValues('interestsGroup'),
+            frameworkSelect: document.getElementById('frameworkSelect').value
+        };
+
+        localStorage.setItem('kensanity_ilaw_saved_entries', JSON.stringify(data));
+        alert('All entries saved successfully!');
+    }
+
+    // Auto-Fill Saved Entries
+    function loadSavedEntries() {
+        const saved = localStorage.getItem('kensanity_ilaw_saved_entries');
+        if (!saved) {
+            alert('No saved entries found!');
+            return;
+        }
+
+        const data = JSON.parse(saved);
+
+        document.getElementById('teacherName').value = data.teacherName || '';
+        document.getElementById('gradeLevel').value = data.gradeLevel || '';
+        document.getElementById('sectionName').value = data.sectionName || '';
+        document.getElementById('teacherPosition').value = data.teacherPosition || '';
+        document.getElementById('schoolYear').value = data.schoolYear || '';
+        document.getElementById('schoolHead').value = data.schoolHead || '';
+        document.getElementById('headPosition').value = data.headPosition || '';
+        document.getElementById('startDate').value = data.startDate || '';
+        document.getElementById('endDate').value = data.endDate || '';
+        formatDates();
+
+        document.getElementById('schoolName').value = data.schoolName || '';
+        document.getElementById('learningArea').value = data.learningArea || '';
+        handleAreaChange();
+        
+        if (data.elementSelect) {
+            document.getElementById('elementSelect').value = data.elementSelect;
+        }
+
+        document.getElementById('termSelect').value = data.termSelect || '';
+        document.getElementById('weekSelect').value = data.weekSelect || '';
+
+        timeSchedules = data.timeSchedules || [];
+        renderTimeTags();
+
+        document.getElementById('learningCompetency').value = data.learningCompetency || '';
+        document.getElementById('performanceStandard').value = data.performanceStandard || '';
+        document.getElementById('contentStandard').value = data.contentStandard || '';
+
+        // Restore checkboxes
+        restoreCheckboxes('strengthsGroup', data.strengths || []);
+        restoreCheckboxes('barriersGroup', data.barriers || []);
+        restoreCheckboxes('interestsGroup', data.interests || []);
+
+        document.getElementById('frameworkSelect').value = data.frameworkSelect || '';
+
+        alert('Entries populated from saved data!');
+    }
+
+    function restoreCheckboxes(groupId, values) {
+        const checkboxes = document.querySelectorAll(`#${groupId} input[type="checkbox"]`);
+        checkboxes.forEach(cb => {
+            cb.checked = values.includes(cb.value);
+        });
+    }
+
+    // Generate AI Prompt Function
+    function generatePrompt() {
+        const teacherName = document.getElementById('teacherName').value || '[Teacher Name]';
+        const gradeLevel = document.getElementById('gradeLevel').value || '[Grade Level]';
+        const sectionName = document.getElementById('sectionName').value || '[Section]';
+        const teacherPosition = document.getElementById('teacherPosition').value || '[Position]';
+        const schoolYear = document.getElementById('schoolYear').value || '[School Year]';
+        const schoolHead = document.getElementById('schoolHead').value || '[School Head]';
+        const headPosition = document.getElementById('headPosition').value || '[Head Position]';
+        const dateRange = document.getElementById('dateDisplay').innerText;
+        const schoolName = document.getElementById('schoolName').value || '[School Name]';
+        const learningArea = document.getElementById('learningArea').value || '[Learning Area]';
+        const elementVal = document.getElementById('elementSelect').value;
+        const term = document.getElementById('termSelect').value || '[Term]';
+        const week = document.getElementById('weekSelect').value || '[Week]';
+        const times = timeSchedules.length > 0 ? timeSchedules.join(', ') : '[Time Schedule]';
+        const competency = document.getElementById('learningCompetency').value || '[Learning Competency]';
+        const perfStandard = document.getElementById('performanceStandard').value || '[Performance Standard]';
+        const contentStandard = document.getElementById('contentStandard').value || '[Content Standard]';
+        
+        const strengths = getCheckedValues('strengthsGroup').join(', ') || 'General Learners';
+        const barriers = getCheckedValues('barriersGroup').join(', ') || 'Standard classroom conditions';
+        const interests = getCheckedValues('interestsGroup').join(', ') || 'General activities';
+        const framework = document.getElementById('frameworkSelect').value || 'Auto-select';
+
+        const areaWithElem = elementVal ? `${learningArea} (${elementVal})` : learningArea;
+
+        const generatedText = `Acts as an expert DepEd K to 12 / MATATAG Curriculum Lesson Plan Generator.
+
+Generates an ILAW Lesson Plan using the following parameters:
+
+Teacher's Name: ${teacherName}
+Teacher's Position: ${teacherPosition}
+Grade Level: ${gradeLevel}
+Section: ${sectionName}
+School Year: ${schoolYear}
+School Head: ${schoolHead}
+School Head's Position: ${headPosition}
+Inclusive Dates: ${dateRange}
+School Name: ${schoolName}
+Learning Area: ${areaWithElem}
+Term: ${term}
+Week: ${week}
+Time Schedule: ${times}
+
+Learning Competency:
+${competency}
+
+Performance Standard:
+${perfStandard}
+
+Content Standard:
+${contentStandard}
+
+Learner Context:
+- Strengths: ${strengths}
+- Barriers: ${barriers}
+- Interests: ${interests}
+
+Teaching Framework: ${framework}
+
+Instructions:
+Fill in with tags <> on this document. Strictly lock existing document formatting. If content is long, stretch height for the entire row. Rename file as "my-ilaw01.xlsx".`;
+
+        document.getElementById('promptOutput').innerText = generatedText;
+        document.getElementById('promptModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('promptModal').style.display = 'none';
+    }
+
+    function copyPrompt() {
+        const text = document.getElementById('promptOutput').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            alert('Prompt copied to clipboard!');
+        }).catch(() => {
+            alert('Failed to copy prompt.');
+        });
+    }
+
+    function clearForm() {
+        document.getElementById('promptForm').reset();
+        timeSchedules = [];
+        renderTimeTags();
+        document.getElementById('dateDisplay').innerText = 'Enter inclusive dates of the Lesson Plan!';
+        document.getElementById('elementContainer').style.display = 'none';
+    }
+
+    // Simulated Visitor Counter
+    let count = 12847;
+    setInterval(() => {
+        if(Math.random() > 0.6) {
+            count++;
+            document.getElementById('visitorCounter').innerText = count.toString().padStart(6, '0');
+        }
+    }, 4000);
+    document.getElementById('visitorCounter').innerText = count.toString().padStart(6, '0');
+</script>
+
+</body>
+</html>
